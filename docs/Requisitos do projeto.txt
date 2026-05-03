@@ -1,0 +1,35 @@
+Requisitos do projeto (retirados do documento oficial)
+Requisitos gerais
+Tranformar o sistema de CLI para um GUI sendo SPA
+Aplicar o modelo SPA no desenvolvimento do front-end
+Desenvolver um relatório para planejamento das etapas de desenvolvimento
+padrao de arquitetura: MVVM
+Model: Onde é aplicada a regra de negócio, independente da interface desenvolvida. Ela deve servir para qualquer plataforma, framework, ou ferramenta de desenvolvimento escolhida
+View: Não possui a regra de negócio. Ela é focada apenas na apresentação dos dados, independente de quais eles são.
+ViewModel: É a ponte entre Model e View. Pega, modela e processa os dados ("mastiga" é um bom termo para descrever isso) para serem mostrados no View. No caso do SPA ele serve para atualizar os dados em tempo real na página, tornando-a dinamica
+Ciclo de Comunicação MVVM
+1- O usuário interage com a View (clicando, digitando, etc.);
+2- A View envia comandos ao ViewModel;
+3- O ViewModel processa a ação e atualiza o Model, se necessário;
+4- O Model retorna novos dados;
+5- O ViewModel notifica a View sobre a mudança;
+6- A View é atualizada automaticamente.
+Requisitos de entrega final
+Wireframe comum: "Esboçar" o GUI do sistema
+Desenho inicial das telas
+Textos genéricos
+Pasted image 20260501213639.png
+Wireframe de fluxo de usuário
+Usa os esboços inicias das telas, feitos no Wireframe comum, e aplica o fluxo esperado de uso do sistema que será feito pelo usuário
+Pasted image 20260501213655.png
+Relatório PDF
+Wireframe de esboço das telas
+Wireframe de fluxo de navegação e hierarquia de informações
+Descrição de requisitos do sistema
+Público-alvo
+Objetivos do projeto
+Desenvolver a aplicação SPA (usando REACT)
+Objetivo: Gerenciar a produção de aeronaves, incluindo cadastro de aeronaves, peças associadas, etapas de produção, funcionários envolvidos, testes e geração de relatórios finais.
+Usuários: Funcionários com níveis de permissão (Administrador, Engenheiro, etc.). O sistema começa com um cadastro inicial de administrador se não houver usuários.
+Estrutura Atual (CLI): Menus aninhados com opções numéricas, entrada via teclado, validações de erro e loops para repetição de ações.
+Transição para GUI: O fluxo será adaptado para telas interativas (ex.: botões, formulários, listas), com navegação intuitiva. Ciclos repetitivos serão representados por loops de navegação (ex.: voltar ao menu, editar múltiplos itens).
