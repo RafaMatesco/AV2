@@ -1,17 +1,49 @@
 import React, { createContext, useContext, useReducer, useCallback } from 'react';
 import {
   criarFuncionario, criarAeronave, criarPeca, criarEtapa, criarTeste,
-  autenticar, podeAcessarModulo, calcularProgresso, Permissao, StatusEtapa
+  autenticar, podeAcessarModulo, podeEscrever, calcularProgresso, Permissao, StatusEtapa
 } from '../models';
 
 const estadoInicial = {
-  funcionarios: [],
-  aeronaves: [],
-  pecas: [],
-  etapas: [],
-  testes: [],
   usuarioLogado: null,
   notificacao: null,
+
+  funcionarios: [
+    { id: 'm1', nome: 'Carlos Admin',      usuario: 'admin',      senha: '1234', permissao: Permissao.ADMIN,      ativo: true  },
+    { id: 'm2', nome: 'Ana Engenheira',    usuario: 'engenheiro', senha: '1234', permissao: Permissao.ENGENHEIRO, ativo: true  },
+    { id: 'm3', nome: 'Bruno Técnico',     usuario: 'tecnico',    senha: '1234', permissao: Permissao.TECNICO,    ativo: true  },
+    { id: 'm4', nome: 'Diana (Inativa)',   usuario: 'diana',      senha: '1234', permissao: Permissao.TECNICO,    ativo: false },
+  ],
+
+  aeronaves: [
+    { id: 'a1', codigo: 'AC-001', modelo: 'Embraer E175',  cliente: 'LATAM Airlines',  status: 'Em Produção' },
+    { id: 'a2', codigo: 'AC-002', modelo: 'Boeing 737 MAX', cliente: 'Gol Transportes', status: 'Concluída'   },
+    { id: 'a3', codigo: 'AC-003', modelo: 'Airbus A320neo', cliente: 'Azul Linhas',     status: 'Suspensa'    },
+  ],
+
+  pecas: [
+    { id: 'p1', aeronaveId: 'a1', nome: 'Trem de Pouso Dianteiro',  fornecedor: 'AeroSupply',   prazo: '2026-06-10', status: 'Pendente'     },
+    { id: 'p2', aeronaveId: 'a1', nome: 'Motor CFM56',              fornecedor: 'CFM Intl.',    prazo: '2026-05-30', status: 'Em Andamento' },
+    { id: 'p3', aeronaveId: 'a1', nome: 'Painel Aviónico Principal', fornecedor: 'Honeywell',   prazo: '2026-04-20', status: 'Concluída'    },
+    { id: 'p4', aeronaveId: 'a2', nome: 'Winglet Esquerdo',         fornecedor: 'Boeing Parts', prazo: '2026-03-15', status: 'Concluída'    },
+    { id: 'p5', aeronaveId: 'a3', nome: 'APU Garrett',              fornecedor: 'Garrett Inc.', prazo: '2026-07-01', status: 'Pendente'     },
+  ],
+
+  etapas: [
+    { id: 'e1', aeronaveId: 'a1', funcionarioId: 'm3', nome: 'Montagem da Fuselagem',     status: StatusEtapa.CONCLUIDA,    data: '2026-04-01' },
+    { id: 'e2', aeronaveId: 'a1', funcionarioId: 'm2', nome: 'Instalação dos Motores',    status: StatusEtapa.EM_ANDAMENTO, data: '2026-04-15' },
+    { id: 'e3', aeronaveId: 'a1', funcionarioId: null, nome: 'Pintura Externa',           status: StatusEtapa.PENDENTE,     data: '2026-05-07' },
+    { id: 'e4', aeronaveId: 'a2', funcionarioId: 'm3', nome: 'Revisão Final de Sistemas', status: StatusEtapa.CONCLUIDA,    data: '2026-03-20' },
+    { id: 'e5', aeronaveId: 'a3', funcionarioId: 'm2', nome: 'Inspeção Estrutural',       status: StatusEtapa.PENDENTE,     data: '2026-05-07' },
+  ],
+
+  testes: [
+    { id: 't1', aeronaveId: 'a1', nome: 'Teste Hidráulico',        resultado: 'Aprovado',  data: '2026-04-10' },
+    { id: 't2', aeronaveId: 'a1', nome: 'Teste de Pressurização',  resultado: 'Pendente',  data: '2026-05-07' },
+    { id: 't3', aeronaveId: 'a1', nome: 'Teste Elétrico Geral',    resultado: 'Reprovado', data: '2026-04-22' },
+    { id: 't4', aeronaveId: 'a2', nome: 'Teste de Voo Estático',   resultado: 'Aprovado',  data: '2026-03-18' },
+    { id: 't5', aeronaveId: 'a3', nome: 'Inspeção de Componentes', resultado: 'Pendente',  data: '2026-05-07' },
+  ],
 };
 
 function updateDados(state, action) {
@@ -97,6 +129,7 @@ export function AppProvider({ children }) {
       setState({ type: 'LOGOUT' });
     },
     podeAcessar: (modulo) => podeAcessarModulo(state.usuarioLogado, modulo),
+    podeEscrever: () => podeEscrever(state.usuarioLogado),
 
     // Setup inicial
     criarAdmin(dados) {

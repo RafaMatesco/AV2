@@ -58,10 +58,19 @@ export function autenticar(funcionarios, usuario, senha) {
   return funcionarios.find(f => f.usuario === usuario && f.senha === senha && f.ativo) || null;
 }
 
+const ACESSO_MODULO = {
+  funcionarios: [Permissao.ADMIN],
+  relatorios: [Permissao.ADMIN],
+};
+
 export function podeAcessarModulo(funcionario, modulo) {
   if (!funcionario) return false;
-  const restricoes = { funcionarios: [Permissao.ADMIN] };
-  const permitidos = restricoes[modulo];
+  const permitidos = ACESSO_MODULO[modulo];
   if (!permitidos) return true;
   return permitidos.includes(funcionario.permissao);
+}
+
+export function podeEscrever(funcionario) {
+  if (!funcionario) return false;
+  return funcionario.permissao === Permissao.ADMIN || funcionario.permissao === Permissao.ENGENHEIRO;
 }

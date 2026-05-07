@@ -60,30 +60,40 @@ export default function Relatorios() {
 
       <div className="card shadow-sm mb-4">
         <div className="card-body">
-          <div className="d-flex flex-wrap gap-2 align-items-center">
-            <select className="form-select w-auto" value={aeronaveId} onChange={e => setAeronaveId(e.target.value)}>
-              <option value="">Selecione uma aeronave...</option>
-              {vm.state.aeronaves.map(a => (
-                <option key={a.id} value={a.id}>{a.codigo} – {a.modelo}</option>
-              ))}
-            </select>
-            <input
-              className="form-control w-auto"
-              placeholder="Cliente (opcional)"
-              value={cliente}
-              onChange={e => setCliente(e.target.value)}
-            />
-            <input
-              className="form-control w-auto"
-              type="date"
-              value={dataRel}
-              onChange={e => setDataRel(e.target.value)}
-            />
-            <button className="btn btn-primary" onClick={gerarRelatorio} disabled={!aeronaveId}>
-              Gerar Relatório
-            </button>
+          <div className="row g-2 align-items-center">
+            <div className="col-12 col-md-auto">
+              <select className="form-select" value={aeronaveId} onChange={e => setAeronaveId(e.target.value)}>
+                <option value="">Selecione uma aeronave...</option>
+                {vm.state.aeronaves.map(a => (
+                  <option key={a.id} value={a.id}>{a.codigo} – {a.modelo}</option>
+                ))}
+              </select>
+            </div>
+            <div className="col-12 col-md-auto">
+              <input
+                className="form-control"
+                placeholder="Cliente (opcional)"
+                value={cliente}
+                onChange={e => setCliente(e.target.value)}
+              />
+            </div>
+            <div className="col-12 col-md-auto">
+              <input
+                className="form-control"
+                type="date"
+                value={dataRel}
+                onChange={e => setDataRel(e.target.value)}
+              />
+            </div>
+            <div className="col-12 col-md-auto">
+              <button className="btn btn-primary w-100" onClick={gerarRelatorio} disabled={!aeronaveId}>
+                Gerar Relatório
+              </button>
+            </div>
             {preview && (
-              <button className="btn btn-outline-secondary" onClick={imprimir}>🖨 Imprimir</button>
+              <div className="col-12 col-md-auto">
+                <button className="btn btn-outline-secondary w-100" onClick={imprimir}>🖨 Imprimir</button>
+              </div>
             )}
           </div>
         </div>

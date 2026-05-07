@@ -39,10 +39,16 @@ export default function Dashboard({ setPagina }) {
       <div className="card shadow-sm mb-4">
         <div className="card-body">
           <h5 className="card-title fw-bold mb-3 fs-6">Ações Rápidas</h5>
-          <div className="d-flex gap-2 flex-wrap">
-            <button className="btn btn-primary" onClick={() => setPagina('aeronaves')}>+ Nova Aeronave</button>
-            <button className="btn btn-outline-secondary" onClick={() => setPagina('relatorios')}>Gerar Relatório</button>
-            <button className="btn btn-outline-secondary" onClick={() => setPagina('etapas')}>Ver Etapas</button>
+          <div className="row g-2">
+            <div className="col-12 col-sm-auto">
+              <button className="btn btn-primary w-100" onClick={() => setPagina('aeronaves')}>+ Nova Aeronave</button>
+            </div>
+            <div className="col-12 col-sm-auto">
+              <button className="btn btn-outline-secondary w-100" onClick={() => setPagina('relatorios')}>Gerar Relatório</button>
+            </div>
+            <div className="col-12 col-sm-auto">
+              <button className="btn btn-outline-secondary w-100" onClick={() => setPagina('etapas')}>Ver Etapas</button>
+            </div>
           </div>
         </div>
       </div>

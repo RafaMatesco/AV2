@@ -24,13 +24,15 @@ export default function Testes() {
   return (
     <div>
       <h2 className="fs-4 fw-bold border-bottom pb-2 mb-4">Testes</h2>
-      <div className="mb-3">
-        <select className="form-select w-auto" value={filtroAeronave} onChange={e => setFiltroAeronave(e.target.value)}>
-          <option value="">Todas as aeronaves</option>
-          {vm.state.aeronaves.map(a => (
-            <option key={a.id} value={a.id}>{a.codigo} – {a.modelo}</option>
-          ))}
-        </select>
+      <div className="row mb-3">
+        <div className="col-12 col-md-auto">
+          <select className="form-select" value={filtroAeronave} onChange={e => setFiltroAeronave(e.target.value)}>
+            <option value="">Todas as aeronaves</option>
+            {vm.state.aeronaves.map(a => (
+              <option key={a.id} value={a.id}>{a.codigo} – {a.modelo}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="table-responsive">

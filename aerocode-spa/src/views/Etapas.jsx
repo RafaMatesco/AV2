@@ -7,6 +7,7 @@ const COLUNAS = [StatusEtapa.PENDENTE, StatusEtapa.EM_ANDAMENTO, StatusEtapa.CON
 
 export default function Etapas() {
   const vm = useApp();
+  const podeEscrever = vm.podeEscrever();
   const [filtroAeronave, setFiltroAeronave] = useState('');
 
   const etapas = vm.state.etapas.filter(e =>
@@ -31,13 +32,15 @@ export default function Etapas() {
   return (
     <div>
       <h2 className="fs-4 fw-bold border-bottom pb-2 mb-4">Etapas de Produção</h2>
-      <div className="mb-3">
-        <select className="form-select w-auto" value={filtroAeronave} onChange={e => setFiltroAeronave(e.target.value)}>
-          <option value="">Todas as aeronaves</option>
-          {vm.state.aeronaves.map(a => (
-            <option key={a.id} value={a.id}>{a.codigo} – {a.modelo}</option>
-          ))}
-        </select>
+      <div className="row mb-3">
+        <div className="col-12 col-md-auto">
+          <select className="form-select" value={filtroAeronave} onChange={e => setFiltroAeronave(e.target.value)}>
+            <option value="">Todas as aeronaves</option>
+            {vm.state.aeronaves.map(a => (
+              <option key={a.id} value={a.id}>{a.codigo} – {a.modelo}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="row g-3">
@@ -57,12 +60,14 @@ export default function Etapas() {
                       </p>
                       <p className="card-text small text-secondary mb-2">{e.data}</p>
                       <div className="d-flex gap-1 flex-wrap">
-                        {COLUNAS.filter(c => c !== col).map(c => (
+                        {podeEscrever && COLUNAS.filter(c => c !== col).map(c => (
                           <button key={c} className="btn btn-sm btn-outline-secondary py-0" style={{fontSize: '0.75rem'}} onClick={() => moverPara(e.id, c)}>
                             → {c}
                           </button>
                         ))}
-                        <button className="btn btn-sm btn-outline-danger py-0" style={{fontSize: '0.75rem'}} onClick={() => vm.excluirEtapa(e.id)}>X</button>
+                        {podeEscrever && (
+                          <button className="btn btn-sm btn-outline-danger py-0" style={{fontSize: '0.75rem'}} onClick={() => vm.excluirEtapa(e.id)}>X</button>
+                        )}
                       </div>
                     </div>
                   </div>

@@ -64,14 +64,18 @@ export default function Funcionarios() {
     <div>
       <h2 className="fs-4 fw-bold border-bottom pb-2 mb-4">Funcionários</h2>
 
-      <div className="d-flex justify-content-between mb-3 gap-2">
-        <select className="form-select w-auto" value={filtroPerm} onChange={e => setFiltroPerm(e.target.value)}>
-          <option value="">Todas as permissões</option>
-          {Object.values(Permissao).map(p => <option key={p}>{p}</option>)}
-        </select>
-        <button className="btn btn-primary text-nowrap" onClick={() => { setModal('novo'); setSelecionado(null); }}>
-          + Novo Funcionário
-        </button>
+      <div className="row g-2 justify-content-between mb-3">
+        <div className="col-12 col-md-auto">
+          <select className="form-select" value={filtroPerm} onChange={e => setFiltroPerm(e.target.value)}>
+            <option value="">Todas as permissões</option>
+            {Object.values(Permissao).map(p => <option key={p}>{p}</option>)}
+          </select>
+        </div>
+        <div className="col-12 col-md-auto">
+          <button className="btn btn-primary w-100 text-nowrap" onClick={() => { setModal('novo'); setSelecionado(null); }}>
+            + Novo Funcionário
+          </button>
+        </div>
       </div>
 
       <div className="table-responsive">

@@ -37,6 +37,7 @@ function FormAeronave({ inicial, onSalvar, onCancelar }) {
 
 export default function Aeronaves() {
   const vm = useApp();
+  const podeEscrever = vm.podeEscrever();
   const [modal, setModal] = useState(null); // null | 'novo' | 'editar'
   const [selecionada, setSelecionada] = useState(null);
   const [filtro, setFiltro] = useState('');
@@ -67,16 +68,22 @@ export default function Aeronaves() {
     <div>
       <h2 className="fs-4 fw-bold border-bottom pb-2 mb-4">Aeronaves</h2>
 
-      <div className="d-flex justify-content-between mb-3 gap-2">
-        <input
-          className="form-control w-auto"
-          placeholder="Filtrar por código ou modelo..."
-          value={filtro}
-          onChange={e => setFiltro(e.target.value)}
-        />
-        <button className="btn btn-primary text-nowrap" onClick={() => { setModal('novo'); setSelecionada(null); }}>
-          + Nova Aeronave
-        </button>
+      <div className="row g-2 justify-content-between mb-3">
+        <div className="col-12 col-md-auto">
+          <input
+            className="form-control"
+            placeholder="Filtrar por código ou modelo..."
+            value={filtro}
+            onChange={e => setFiltro(e.target.value)}
+          />
+        </div>
+        {podeEscrever && (
+          <div className="col-12 col-md-auto">
+            <button className="btn btn-primary w-100 text-nowrap" onClick={() => { setModal('novo'); setSelecionada(null); }}>
+              + Nova Aeronave
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="table-responsive">
@@ -88,7 +95,7 @@ export default function Aeronaves() {
               <th>Cliente</th>
               <th>Status</th>
               <th>Progresso</th>
-              <th>Ações</th>
+              {podeEscrever && <th>Ações</th>}
             </tr>
           </thead>
           <tbody>
@@ -111,13 +118,20 @@ export default function Aeronaves() {
                       <span className="small">{prog}%</span>
                     </div>
                   </td>
-                  <td>
-                    <div className="d-flex gap-1">
+                  {podeEscrever && (
+                    <td>
+                      <div className="d-flex gap-1">
+                        <button className="btn btn-sm btn-outline-secondary" onClick={() => setSelecionada(selecionada?.id === a.id ? null : a)}>Detalhes</button>
+                        <button className="btn btn-sm btn-outline-primary" onClick={() => { setModal('editar'); setSelecionada(a); }}>Editar</button>
+                        <button className="btn btn-sm btn-outline-danger" onClick={() => setConfirmDelete(a.id)}>Excluir</button>
+                      </div>
+                    </td>
+                  )}
+                  {!podeEscrever && (
+                    <td>
                       <button className="btn btn-sm btn-outline-secondary" onClick={() => setSelecionada(selecionada?.id === a.id ? null : a)}>Detalhes</button>
-                      <button className="btn btn-sm btn-outline-primary" onClick={() => { setModal('editar'); setSelecionada(a); }}>Editar</button>
-                      <button className="btn btn-sm btn-outline-danger" onClick={() => setConfirmDelete(a.id)}>Excluir</button>
-                    </div>
-                  </td>
+                    </td>
+                  )}
                 </tr>
               );
             })}
@@ -158,6 +172,7 @@ export default function Aeronaves() {
 // Sub-componente: Detalhe com tabs
 function DetalheAeronave({ aeronave, onClose }) {
   const vm = useApp();
+  const podeEscrever = vm.podeEscrever();
   const [tab, setTab] = useState('pecas');
   const [modalAdd, setModalAdd] = useState(null);
   const [formPeca, setFormPeca] = useState({ nome: '', fornecedor: '', prazo: '' });
@@ -175,11 +190,11 @@ function DetalheAeronave({ aeronave, onClose }) {
         <button className="btn-close" aria-label="Close" onClick={onClose}></button>
       </div>
       <div className="card-body">
-        <ul className="nav nav-tabs mb-3">
+        <ul className="nav nav-tabs flex-column flex-sm-row mb-3 gap-1">
           {['pecas', 'etapas', 'testes'].map(t => (
-            <li className="nav-item" key={t}>
+            <li className="nav-item flex-sm-fill text-sm-center" key={t}>
               <button
-                className={`nav-link ${tab === t ? 'active' : ''}`}
+                className={`nav-link w-100 ${tab === t ? 'active bg-primary text-white border-primary' : 'text-dark'}`}
                 onClick={() => setTab(t)}
                 style={{ cursor: 'pointer' }}
               >
@@ -192,12 +207,14 @@ function DetalheAeronave({ aeronave, onClose }) {
         {/* Tab Peças */}
         {tab === 'pecas' && (
           <div>
-            <div className="mb-3">
-              <button className="btn btn-sm btn-primary" onClick={() => setModalAdd('peca')}>+ Adicionar Peça</button>
-            </div>
+            {podeEscrever && (
+              <div className="mb-3">
+                <button className="btn btn-sm btn-primary" onClick={() => setModalAdd('peca')}>+ Adicionar Peça</button>
+              </div>
+            )}
             <div className="table-responsive">
               <table className="table table-hover align-middle">
-                <thead className="table-light"><tr><th>Nome</th><th>Fornecedor</th><th>Prazo</th><th>Status</th><th>Ação</th></tr></thead>
+                <thead className="table-light"><tr><th>Nome</th><th>Fornecedor</th><th>Prazo</th><th>Status</th>{podeEscrever && <th>Ação</th>}</tr></thead>
                 <tbody>
                   {pecas.length === 0 && <tr><td colSpan={5} className="text-muted text-center">Nenhuma peça.</td></tr>}
                   {pecas.map(p => (
@@ -206,6 +223,7 @@ function DetalheAeronave({ aeronave, onClose }) {
                       <td>{p.fornecedor || '-'}</td>
                       <td>{p.prazo || '-'}</td>
                       <td>
+                        {/* Todos os perfis podem alterar o status da peça */}
                         <select
                           className="form-select form-select-sm w-auto"
                           value={p.status}
@@ -216,9 +234,11 @@ function DetalheAeronave({ aeronave, onClose }) {
                           <option>Concluída</option>
                         </select>
                       </td>
-                      <td>
-                        <button className="btn btn-sm btn-outline-danger" onClick={() => vm.excluirPeca(p.id)}>Excluir</button>
-                      </td>
+                      {podeEscrever && (
+                        <td>
+                          <button className="btn btn-sm btn-outline-danger" onClick={() => vm.excluirPeca(p.id)}>Excluir</button>
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -230,32 +250,40 @@ function DetalheAeronave({ aeronave, onClose }) {
         {/* Tab Etapas */}
         {tab === 'etapas' && (
           <div>
-            <div className="mb-3">
-              <button className="btn btn-sm btn-primary" onClick={() => setModalAdd('etapa')}>+ Adicionar Etapa</button>
-            </div>
+            {podeEscrever && (
+              <div className="mb-3">
+                <button className="btn btn-sm btn-primary" onClick={() => setModalAdd('etapa')}>+ Adicionar Etapa</button>
+              </div>
+            )}
             <div className="table-responsive">
               <table className="table table-hover align-middle">
-                <thead className="table-light"><tr><th>Nome</th><th>Status</th><th>Data</th><th>Ação</th></tr></thead>
+                <thead className="table-light"><tr><th>Nome</th><th>Status</th><th>Data</th>{podeEscrever && <th>Ação</th>}</tr></thead>
                 <tbody>
-                  {etapas.length === 0 && <tr><td colSpan={4} className="text-muted text-center">Nenhuma etapa.</td></tr>}
+                  {etapas.length === 0 && <tr><td colSpan={podeEscrever ? 4 : 3} className="text-muted text-center">Nenhuma etapa.</td></tr>}
                   {etapas.map(e => (
                     <tr key={e.id}>
                       <td>{e.nome}</td>
                       <td>
-                        <select
-                          className="form-select form-select-sm w-auto"
-                          value={e.status}
-                          onChange={ev => vm.moverEtapa(e.id, ev.target.value)}
-                        >
-                          <option>Pendente</option>
-                          <option>Em Andamento</option>
-                          <option>Concluída</option>
-                        </select>
+                        {podeEscrever ? (
+                          <select
+                            className="form-select form-select-sm w-auto"
+                            value={e.status}
+                            onChange={ev => vm.moverEtapa(e.id, ev.target.value)}
+                          >
+                            <option>Pendente</option>
+                            <option>Em Andamento</option>
+                            <option>Concluída</option>
+                          </select>
+                        ) : (
+                          <span className="badge bg-secondary">{e.status}</span>
+                        )}
                       </td>
                       <td>{e.data}</td>
-                      <td>
-                        <button className="btn btn-sm btn-outline-danger" onClick={() => vm.excluirEtapa(e.id)}>Excluir</button>
-                      </td>
+                      {podeEscrever && (
+                        <td>
+                          <button className="btn btn-sm btn-outline-danger" onClick={() => vm.excluirEtapa(e.id)}>Excluir</button>
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -267,9 +295,11 @@ function DetalheAeronave({ aeronave, onClose }) {
         {/* Tab Testes */}
         {tab === 'testes' && (
           <div>
-            <div className="mb-3">
-              <button className="btn btn-sm btn-primary" onClick={() => setModalAdd('teste')}>+ Novo Teste</button>
-            </div>
+            {podeEscrever && (
+              <div className="mb-3">
+                <button className="btn btn-sm btn-primary" onClick={() => setModalAdd('teste')}>+ Novo Teste</button>
+              </div>
+            )}
             <div className="table-responsive">
               <table className="table table-hover align-middle">
                 <thead className="table-light"><tr><th>Nome</th><th>Resultado</th><th>Data</th></tr></thead>
@@ -279,15 +309,19 @@ function DetalheAeronave({ aeronave, onClose }) {
                     <tr key={t.id}>
                       <td>{t.nome}</td>
                       <td>
-                        <select
-                          className="form-select form-select-sm w-auto"
-                          value={t.resultado}
-                          onChange={ev => vm.atualizarTeste({ ...t, resultado: ev.target.value })}
-                        >
-                          <option>Pendente</option>
-                          <option>Aprovado</option>
-                          <option>Reprovado</option>
-                        </select>
+                        {podeEscrever ? (
+                          <select
+                            className="form-select form-select-sm w-auto"
+                            value={t.resultado}
+                            onChange={ev => vm.atualizarTeste({ ...t, resultado: ev.target.value })}
+                          >
+                            <option>Pendente</option>
+                            <option>Aprovado</option>
+                            <option>Reprovado</option>
+                          </select>
+                        ) : (
+                          <span className="badge bg-secondary">{t.resultado}</span>
+                        )}
                       </td>
                       <td>{t.data}</td>
                     </tr>
