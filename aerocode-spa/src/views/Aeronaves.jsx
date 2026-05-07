@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useApp } from '../viewmodels/AppViewModel';
 import Modal from './Modal';
-
+// the one piece is real
 function FormAeronave({ inicial, onSalvar, onCancelar }) {
   const [form, setForm] = useState(inicial || { codigo: '', modelo: '', cliente: '', status: 'Em Produção' });
   return (

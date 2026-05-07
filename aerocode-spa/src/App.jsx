@@ -12,6 +12,7 @@ import Etapas from './views/Etapas';
 import Testes from './views/Testes';
 import Relatorios from './views/Relatorios';
 import Funcionarios from './views/Funcionarios';
+// the one piece is real
 
 function AppInner() {
   const vm = useApp();

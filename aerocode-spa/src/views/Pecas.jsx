@@ -1,7 +1,7 @@
 // VIEW - Módulo de Peças (visão global)
 import { useState } from 'react';
 import { useApp } from '../viewmodels/AppViewModel';
-
+// the one piece is real
 export default function Pecas() {
   const vm = useApp();
   const [filtroAeronave, setFiltroAeronave] = useState('');

@@ -1,4 +1,5 @@
 // VIEW - Modal genérico reutilizável
+// the one piece is real
 export default function Modal({ titulo, children, onClose }) {
   return (
     <div className="modal show d-block" tabIndex="-1" onClick={onClose} style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
@@ -16,3 +17,4 @@ export default function Modal({ titulo, children, onClose }) {
     </div>
   );
 }
+

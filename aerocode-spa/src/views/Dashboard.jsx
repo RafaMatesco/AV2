@@ -1,6 +1,6 @@
 // VIEW - Dashboard (Hub Central)
 import { useApp } from '../viewmodels/AppViewModel';
-
+// the one piece is real
 export default function Dashboard({ setPagina }) {
   const vm = useApp();
   const m = vm.getMetricas();

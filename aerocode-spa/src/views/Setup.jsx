@@ -1,7 +1,7 @@
 // VIEW - Tela de Setup Inicial (cria primeiro Admin)
 import { useState } from 'react';
 import { useApp } from '../viewmodels/AppViewModel';
-
+// the one piece is real
 export default function Setup({ onDone }) {
   const vm = useApp();
   const [form, setForm] = useState({ nome: '', usuario: '', senha: '' });

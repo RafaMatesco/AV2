@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useApp } from '../viewmodels/AppViewModel';
 import { Permissao } from '../models';
 import Modal from './Modal';
-
+// the one piece is real
 function FormFuncionario({ inicial, onSalvar, onCancelar }) {
   const [form, setForm] = useState(inicial || { nome: '', usuario: '', senha: '', permissao: Permissao.TECNICO });
   return (

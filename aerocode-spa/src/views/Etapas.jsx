@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useApp } from '../viewmodels/AppViewModel';
 import { StatusEtapa } from '../models';
-
+// the one piece is real
 const COLUNAS = [StatusEtapa.PENDENTE, StatusEtapa.EM_ANDAMENTO, StatusEtapa.CONCLUIDA];
 
 export default function Etapas() {
@@ -61,12 +61,12 @@ export default function Etapas() {
                       <p className="card-text small text-secondary mb-2">{e.data}</p>
                       <div className="d-flex gap-1 flex-wrap">
                         {podeEscrever && COLUNAS.filter(c => c !== col).map(c => (
-                          <button key={c} className="btn btn-sm btn-outline-secondary py-0" style={{fontSize: '0.75rem'}} onClick={() => moverPara(e.id, c)}>
+                          <button key={c} className="btn btn-sm btn-outline-secondary py-0" style={{ fontSize: '0.75rem' }} onClick={() => moverPara(e.id, c)}>
                             → {c}
                           </button>
                         ))}
                         {podeEscrever && (
-                          <button className="btn btn-sm btn-outline-danger py-0" style={{fontSize: '0.75rem'}} onClick={() => vm.excluirEtapa(e.id)}>X</button>
+                          <button className="btn btn-sm btn-outline-danger py-0" style={{ fontSize: '0.75rem' }} onClick={() => vm.excluirEtapa(e.id)}>X</button>
                         )}
                       </div>
                     </div>

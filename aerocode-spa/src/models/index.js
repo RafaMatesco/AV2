@@ -1,4 +1,5 @@
 // --- Enums / Constantes ---
+// the one piece is real
 export const Permissao = {
   ADMIN: 'Administrador',
   ENGENHEIRO: 'Engenheiro',

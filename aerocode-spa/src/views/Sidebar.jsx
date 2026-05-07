@@ -1,6 +1,6 @@
 // VIEW - Sidebar de navegação
 import { useApp } from '../viewmodels/AppViewModel';
-
+// the one piece is real
 const modulos = [
   { key: 'dashboard', label: 'Dashboard' },
   { key: 'aeronaves', label: 'Aeronaves' },
